@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Je t'aime Jewel Coralie ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: black;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            cursor: pointer;
+        }
+
+        h1 {
+            color: #ff4da6;
+            font-size: 3.5em;
+            text-align: center;
+            animation: glow 2s infinite alternate;
+            padding: 0 20px;
+            user-select: none;
+            z-index: 5;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+        }
+
+        /* Animation de lueur pour le texte principal */
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(255, 77, 166, 0.8),
+                             0 0 20px rgba(255, 77, 166, 0.4);
+                color: #ff4da6;
+            }
+            to {
+                text-shadow: 0 0 30px rgba(255, 77, 166, 1),
+                             0 0 50px rgba(255, 0, 0, 0.6);
+                color: #ff1493;
+            }
+        }
+
+        /* Animation de flottaison pour les cœurs auto-générés */
+        @keyframes float {
+            from {
+                transform: translateY(100vh);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-10vh);
+                opacity: 0;
+            }
+        }
+
+        /* Animation pop et flottaison pour les cœurs interactifs */
+        @keyframes popAndFloat {
+            0% {
+                transform: scale(0) translateY(0);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.2) translateY(-20px);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) translateY(-100px);
+                opacity: 0;
+            }
+        }
+
+        /* Cœurs auto-générés */
+        .heart {
+            position: fixed;
+            color: red;
+            animation: float 5s linear infinite;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Cœurs interactifs au toucher/clic */
+        .touch-heart {
+            position: fixed;
+            color: #ff1493;
+            animation: popAndFloat 1.5s ease-out forwards;
+            pointer-events: none;
+            z-index: 20;
+            text-shadow: 0 0 10px rgba(255, 20, 147, 0.8),
+                         0 0 20px rgba(255, 77, 166, 0.5);
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Je t'aime énormément Jewel Coralie ❤️</h1>
+
+    <script>
+        // Fonction pour créer les cœurs auto-générés
+        function createAutoHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 30 + 10 + "px";
+            heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        // Fonction pour créer les cœurs interactifs au toucher
+        function createTouchHeart(x, y) {
+            const heart = document.createElement("div");
+            heart.classList.add("touch-heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = x + "px";
+            heart.style.top = y + "px";
+            heart.style.fontSize = Math.random() * 40 + 20 + "px";
+            heart.style.animationDuration = Math.random() * 1.5 + 1 + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 2000);
+        }
+
+        // Gestionnaire pour les événements tactiles et clics
+        function handleTouchAndClick(e) {
+            if (e instanceof TouchEvent) {
+                // Gestion des événements tactiles
+                const touches = e.touches;
+                for (let i = 0; i < touches.length; i++) {
+                    const x = touches[i].clientX;
+                    const y = touches[i].clientY;
+                    createTouchHeart(x, y);
+                }
+            } else {
+                // Gestion des clics souris
+                const x = e.clientX;
+                const y = e.clientY;
+                createTouchHeart(x, y);
+            }
+        }
+
+        // Initialisation
+        document.addEventListener("DOMContentLoaded", function() {
+            // Générer les cœurs auto-générés toutes les 200ms
+            setInterval(createAutoHeart, 200);
+
+            // Ajouter les écouteurs d'événements
+            document.addEventListener("touchstart", handleTouchAndClick);
+            document.addEventListener("click", handleTouchAndClick);
+        });
+    </script>
+</body>
+
+</html>
